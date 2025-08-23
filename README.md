@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TechNext - Tech Gadget Application
 
-## Getting Started
+## 📚 Project Description
 
-First, run the development server:
+TechNext is a tech gadget website where user can buy any gadgets and also explore many things.
 
+## 🚀 Live Website
+
+🔗 [Visit TechNext](https://tech-next-chi.vercel.app/)
+
+---
+
+**Key Features:**
+- Browse gadget collections
+- User authentication with google
+- Detailed product information pages
+- Add new products to the collection
+- Responsive design with Tailwind CSS
+- MongoDB database integration
+
+## 🚀 Setup & Installation Instructions
+
+### Installation Steps
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-repository-url>
+   cd Tech-Next
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Configuration**
+   Create a `.env.local` file in the root directory:
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   NEXTAUTH_SECRET=your_nextauth_secret
+   NEXTAUTH_URL=http://localhost:3000
+   ```
+
+4. **Database Setup**
+   - Set up a MongoDB database (either locally or using MongoDB Atlas)
+   - Update the `MONGODB_URI` in your environment variables
+   - The application will automatically create the necessary collections
+
+5. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+6. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+### Building for Production
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📁 Route Summary
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Public Routes
+- **`/`** - Home page with hero section and featured products
+- **`/products`** - Browse all products in the collection
+- **`/products/[id]`** - Individual products details page
+- **`/login`** - User Google login page
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+### Protected Routes
+- **`/add-product`** - Add new products to the collection (requires authentication)
+- **`/profile`** - User profile page (requires authentication)
 
-To learn more about Next.js, take a look at the following resources:
+### API Routes
+- **`/api/auth/[...nextauth]`** - NextAuth.js authentication endpoints
+- **`/api/products`** - POST endpoint for adding new products
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Technologies Used
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Frontend**: Next.js 15, Tailwind CSS
+- **Backend**: Next.js API Routes
+- **Database**: MongoDB with Mongoose
+- **Authentication**: NextAuth.js
+- **Styling**: Tailwind CSS with custom components
